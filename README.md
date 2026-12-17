@@ -42,13 +42,18 @@ modules. It is not needed to build, view or host this portal.
 
 ## Release scope
 
-No full texts, abstracts or knowledge-graph source passages are included. The
-worked example on the page quotes a few short sentences, with attribution, from
-two open-access papers (CC BY-NC-ND 4.0): Hou et al. (2024) and Doda et al. (2024).
+No full texts or abstracts of the audited papers, and no knowledge-graph source
+passages, are included. The texts in `data/review_round2/*_abstracts.csv` are
+synthetic papers written for the paired control experiments; they do not describe
+real studies. The worked example on the page quotes a few short sentences, with
+attribution, from two open-access papers (CC BY-NC-ND 4.0): Hou et al. (2024) and Doda et al. (2024).
 Corpus audit outputs are aggregated; corpus audit cells describing fewer than five
 papers are blank. A blank is not zero. Supplementary benchmark/control outcomes
 retain their stated sample sizes. The paraphrased Supplementary S1 walkthrough
 is a selected paper-level example; complete per-paper audit outputs are excluded.
+The review round 2 files (`data/review_round2/`) give paper–harm-family outcomes
+for the recall and repeatability samples under sample indices, without DOIs or
+audit text.
 The graph and aggregates retain the five harm families recorded at audit time;
 derived six-family and eleven-theme mappings are additional analysis layers.
 
