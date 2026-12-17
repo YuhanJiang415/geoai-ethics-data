@@ -105,6 +105,13 @@ TITLES = {
     "data/benchmark/supplementary_notes.md": "Supplementary experiment definitions & limitations",
     "methods/workflow_example.md": "Worked audit example · Supplementary S1",
     "methods/Supplementary_Material.pdf": "Supplementary Material · S1–S2 (PDF)",
+    "data/review_round2/README.md": "Review round 2 experiments · file guide",
+    "data/review_round2/C1_pairs.csv": "Recall against independent expert reference · Table A1",
+    "data/review_round2/C2_pairs.csv": "Benchmark-configuration repeat runs · Appendix A1",
+    "data/review_round2/C3_controlD_30pairs.csv": "30 paired texts, edge-level response · Table A8",
+    "data/review_round2/C3_controlD_30pairs_abstracts.csv": "30 paired texts · synthetic abstracts",
+    "data/review_round2/C3_D2_100pairs.csv": "100 condition-controlled pairs · Table A9",
+    "data/review_round2/C3_D2_100pairs_abstracts.csv": "100 condition-controlled pairs · synthetic abstracts",
 }
 DESCRIPTIONS.update({
     "scripts/export_graph.py": "Converts the released GraphML into the data file behind the interactive graph explorer (graph.html).",
@@ -116,6 +123,13 @@ DESCRIPTIONS.update({
     "data/benchmark/supplementary_notes.md": "Definitions, sample sizes, confidence intervals, source provenance and interpretation limits for Appendices A1–A3.",
     "methods/Supplementary_Material.pdf": "Supplementary Material requested in peer review: S1 worked example of the ontology-grounded audit and S2 literature search.",
     "methods/workflow_example.md": "Paraphrased Supplementary S1 walkthrough with three saved gate outcomes and expert/model disagreement; a selected exception to aggregate-only corpus findings.",
+    "data/review_round2/README.md": "Experiments added in the second review round: what each file contains, its columns, and the values reported in the manuscript.",
+    "data/review_round2/C1_pairs.csv": "Paper–harm-family pairs for 50 papers: two independent expert annotations, their union as reference, and two audit runs.",
+    "data/review_round2/C2_pairs.csv": "Paper–harm-family pairs for the 100-paper verification sample: expert-validated reference and two repeat runs of the benchmark configuration.",
+    "data/review_round2/C3_controlD_30pairs.csv": "Per-pair layer response over three runs and the pre-specified flag outcome for the 30 risk/safe text pairs.",
+    "data/review_round2/C3_controlD_30pairs_abstracts.csv": "Condition sentences and full texts of the 30 risk/safe pairs. Synthetic texts, not real papers.",
+    "data/review_round2/C3_D2_100pairs.csv": "Per-pair layer response for 100 new risk/safe pairs, 20 per harm family, one run each.",
+    "data/review_round2/C3_D2_100pairs_abstracts.csv": "Condition sentences and full texts of the 100 risk/safe pairs. Synthetic texts, not real papers.",
 })
 paths = [p for folder in ("data", "knowledge_graph", "prompts", "ontology", "methods")
          for p in sorted((OUT / folder).rglob("*"))
@@ -132,7 +146,7 @@ paths.sort(key=lambda p: (priority.index(p.relative_to(OUT).as_posix())
 catalogue = []
 for p in paths:
     path = p.relative_to(OUT).as_posix()
-    group = ("validation" if path.startswith("data/benchmark/") else
+    group = ("validation" if path.startswith(("data/benchmark/", "data/review_round2/")) else
              "aggregates" if path.startswith("data/aggregates/") or path == "data/summary.json" else
              "corpus" if path.startswith("data/") else "graph" if path.startswith("knowledge_graph/") else "method")
     label = p.name.removesuffix(".csv.gz").removesuffix(p.suffix).removeprefix("by_").replace("_x_", " × ").replace("_", " ")
