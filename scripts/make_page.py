@@ -26,7 +26,7 @@ def size(p):
 
 FILES = [
     ("Corpus", [
-        ("data/papers.csv", "Bibliographic IDs of all 15,492 papers: DOI, year, journal, title, article type, text source (full text / abstract), audit corpus, audited flag."),
+        ("data/papers.csv", "Bibliographic IDs of all 15,492 papers: DOI, year, journal, title, article type, audit corpus, audited flag."),
         ("data/paper_tags.csv", "Descriptive metadata per paper (sensor, spatial resolution, study region and scope, continent, Global North/South, affected population, application domain, GeoAI method, author ethical keyword theme, first-author country). Not audit output."),
     ]),
     ("Audit aggregates", [

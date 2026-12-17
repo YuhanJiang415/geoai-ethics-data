@@ -30,6 +30,11 @@ STATUSES = ["INSTANTIATED", "POTENTIAL", "NOT_TRIGGERED"]
 PROVENANCE = ["graph_exact", "graph_anchored", "inferred"]
 
 
+def corpus_label(name):
+    """Released batch label: *_geoai batches keep their name, others use the journal code."""
+    return name if name.endswith("_geoai") else name.split("_")[0]
+
+
 def norm(s):
     return " ".join((s or "").lower().split()).strip(". ")
 
@@ -62,6 +67,7 @@ status_tab = collections.Counter()
 
 for f in sorted(glob.glob(str(SRC / "journals/*_raw.json"))):
     corpus = Path(f).name[:-len("_raw.json")]
+    corpus = corpus_label(corpus)
     for p in json.load(open(f))["papers"]:
         doi = p["source"]["doi"].lower()
         fams, n_mit = set(), 0
@@ -92,8 +98,8 @@ for f in sorted(glob.glob(str(SRC / "journals/*_raw.json"))):
 # ---- data/papers.csv : bibliographic IDs -------------------------------------------
 
 write_csv(OUT / "data/papers.csv",
-          ["doi", "year", "journal", "title", "article_type", "text_source", "audit_corpus", "audited"],
-          [[r["doi"], r["year"], r["journal"], r["title"], r["article_type"], r["text_source"],
+          ["doi", "year", "journal", "title", "article_type", "audit_corpus", "audited"],
+          [[r["doi"], r["year"], r["journal"], r["title"], r["article_type"],
             paper.get(r["doi"].lower(), {}).get("corpus", ""),
             int(r["doi"].lower() in paper)] for r in tags])
 
@@ -148,7 +154,6 @@ AGG_HEADER = ["value", "n_papers", "n_audited", "n_with_triples", "n_triples",
               "n_with_mitigation"] + [f"n_{f}" for f in FAMILIES]
 
 dims = {"year": lambda r: [r["year"]], "journal": lambda r: [r["journal"]],
-        "text_source": lambda r: [r["text_source"]],
         "ethical_keyword": lambda r: ["yes" if r["ethical_theme"] else "no"],
         "first_author_country": lambda r: split(r["first_author_country"])[:1],
         # Exclusive grouping used for Figure 9: "Global North; Global South" is its own value.
@@ -231,6 +236,11 @@ write_csv(OUT / "data/benchmark/llm_judge_pass_rates.csv",
 for name in ("kg_ablation_report", "kgoff_vs_kgon_jaccard", "consistency_report_gemini",
              "corpus_cchain_report"):
     shutil.copy(SRC / f"ablation_consistency/reports/{name}.json", OUT / f"data/benchmark/{name}.json")
+cchain_out = OUT / "data/benchmark/corpus_cchain_report.json"
+report = json.loads(cchain_out.read_text(encoding="utf-8"))
+report["per_source"] = {corpus_label(name): {k: v for k, v in stats.items() if k != "src_file"}
+                        for name, stats in report["per_source"].items()}
+cchain_out.write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
 
 # ---- knowledge_graph : drop verbatim `evidence` from the 28 source documents --------
 
